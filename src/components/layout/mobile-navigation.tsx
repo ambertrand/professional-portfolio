@@ -10,7 +10,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { contactEmail } from "@/data/navigation";
+import { profile } from "@/data/profile";
 
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ export function MobileNavigation() {
           <NavigationLinks onNavigate={() => setOpen(false)} />
           <a
             className="text-foreground/80 hover:text-primary focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
-            href={`mailto:${contactEmail}`}
+            href={`mailto:${profile.email}`}
             onClick={() => setOpen(false)}
           >
             <Mail aria-hidden="true" className="size-4" />

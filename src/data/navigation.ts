@@ -4,5 +4,3 @@ export const navigation = [
   { label: "Projects", href: "/projects/" },
   { label: "Résumé", href: "/resume/" },
 ] as const;
-
-export const contactEmail = "alex.m.bertrand@gmail.com";

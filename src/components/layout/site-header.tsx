@@ -3,7 +3,7 @@ import { MobileNavigation } from "@/components/layout/mobile-navigation";
 import { NavigationLinks } from "@/components/layout/navigation-links";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { contactEmail } from "@/data/navigation";
+import { profile } from "@/data/profile";
 
 export function SiteHeader() {
   return (
@@ -21,7 +21,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild className="hidden sm:inline-flex" variant="outline">
-            <a href={`mailto:${contactEmail}`}>Contact</a>
+            <a href={`mailto:${profile.email}`}>Contact</a>
           </Button>
           <ThemeToggle />
           <MobileNavigation />

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600" role="img" aria-labelledby="title description">
+  <title id="title">Portrait placeholder</title>
+  <desc id="description">A neutral illustrated silhouette, to be replaced with Alex's portrait.</desc>
+  <rect width="480" height="600" fill="#eaf0e9"/>
+  <circle cx="240" cy="215" r="96" fill="#a6c1ae"/>
+  <path d="M75 600c12-132 75-202 165-202s153 70 165 202" fill="#426b59"/>
+  <path d="M139 211c0-63 42-108 101-108 60 0 101 45 101 108v10c-21-9-35-27-43-48-36 37-99 54-159 47v-9Z" fill="#3e4c44"/>
+  <rect x="115" y="506" width="250" height="48" rx="24" fill="#faf9f6"/>
+  <text x="240" y="536" fill="#233d35" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Portrait placeholder</text>
+</svg>

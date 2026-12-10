@@ -30,6 +30,9 @@ The production build is a static export in `out/`, configured for AWS Amplify
 Hosting in [`amplify.yml`](./amplify.yml). No production deployment or DNS
 changes are made as part of local development.
 
+The approved résumé PDF is served from
+`public/resume/Alexander_Bertrand_resume.pdf`.
+
 ## Production portfolio
 
 [alex-bertrand.com](https://alex-bertrand.com/)
