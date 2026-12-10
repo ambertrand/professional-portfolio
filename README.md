@@ -2,19 +2,37 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## View Portfolio
+## Development
+
+The redesign is being developed on `v2/2027-rebuild`. The existing React
+application is preserved in [`old/`](./old/) while the Next.js App Router
+application is built from the repository root.
+
+Requirements: Node.js 22 and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Quality checks:
+
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
+
+The production build is a static export in `out/`, configured for AWS Amplify
+Hosting in [`amplify.yml`](./amplify.yml). No production deployment or DNS
+changes are made as part of local development.
+
+## Production portfolio
 
 [alex-bertrand.com](https://alex-bertrand.com/)
-
-## Description
-
-This is my professional portfolio built with React. It contains a short bio, list of skills and some of my recent projects as well as my resume and contact info!
-
-## Technologies Used
-
-    * HTML, CSS & Javascript
-    * React
-    * imgur
 
 ## Questions
 
