@@ -13,8 +13,8 @@ export const profile = {
     "Former collegiate alpine ski racer",
     "Golf enthusiast",
     "Runner & road cyclist",
-    "Marathons",
     "Travel",
+    "Marathons",
   ],
   education: [
     {

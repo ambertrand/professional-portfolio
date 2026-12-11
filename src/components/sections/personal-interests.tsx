@@ -15,14 +15,14 @@ export function PersonalInterests() {
       aria-labelledby="interests-title"
       className="bg-secondary py-16 md:py-20"
     >
-      <div className="container-page">
+      <div className="container-page text-center">
         <p className="text-primary mb-2 text-sm font-semibold tracking-wide uppercase">
           Beyond the code
         </p>
         <h2 className="text-3xl font-bold" id="interests-title">
           What keeps me curious
         </h2>
-        <ul className="mt-7 flex flex-wrap gap-3">
+        <ul className="mt-7 flex flex-wrap justify-center gap-3">
           {profile.interests.map((interest) => {
             const Icon = interestIcons[interest];
 

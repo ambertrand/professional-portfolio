@@ -60,6 +60,17 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(
     footerProfiles.getByRole("link", { name: /^GitHub/ }),
   ).toHaveAttribute("href", "https://github.com/ambertrand");
+  const interestsSection = page.getByRole("region", {
+    name: "What keeps me curious",
+  });
+  await expect(interestsSection.getByRole("heading")).toHaveCSS(
+    "text-align",
+    "center",
+  );
+  await expect(interestsSection.getByRole("list")).toHaveCSS(
+    "justify-content",
+    "center",
+  );
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const mobileNavigation = page.getByRole("navigation", {
     name: "Mobile navigation",
