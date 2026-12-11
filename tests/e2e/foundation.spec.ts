@@ -108,6 +108,12 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(
     page.getByRole("heading", { name: "Tools and technologies" }),
   ).toBeVisible();
+  const frontendTechnologies = page.getByRole("list", {
+    name: "Front End technologies",
+  });
+  await expect(frontendTechnologies.locator('[data-slot="badge"]')).toHaveCount(
+    8,
+  );
 
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   await page.getByRole("link", { name: "Experience" }).click();

@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { expertise } from "@/data/skills";
 
@@ -24,9 +25,16 @@ export function ExpertiseGrid() {
               <CardTitle className="text-lg">{title}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {technologies.join(", ")}
-              </p>
+              <ul
+                aria-label={`${title} technologies`}
+                className="flex flex-wrap gap-2"
+              >
+                {technologies.map((technology) => (
+                  <li key={technology}>
+                    <Badge variant="outline">{technology}</Badge>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
         ))}
