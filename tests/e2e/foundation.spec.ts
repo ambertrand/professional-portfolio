@@ -26,6 +26,40 @@ test("the homepage sections and navigation work on mobile", async ({
     "href",
     "mailto:alex.m.bertrand@gmail.com",
   );
+  await expect(emailLinks).toHaveCSS("font-size", "20px");
+  await expect(emailLinks).toHaveCSS("margin-top", "16px");
+  await expect(emailLinks).toHaveCSS("text-decoration-line", "underline");
+  await expect(
+    page.getByRole("heading", { name: "Let's talk about what's next." }),
+  ).toHaveCSS("text-align", "center");
+  const contactSection = page.locator("#contact");
+  const linkedInLink = contactSection.getByRole("link", {
+    name: "linkedin.com/in/alex-bertrand/",
+  });
+  await expect(linkedInLink).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/alex-bertrand/",
+  );
+  await expect(linkedInLink).toHaveAttribute("target", "_blank");
+  await expect(linkedInLink.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+  const githubLink = contactSection.getByRole("link", {
+    name: "github.com/ambertrand",
+  });
+  await expect(githubLink).toHaveAttribute(
+    "href",
+    "https://github.com/ambertrand",
+  );
+  await expect(githubLink).toHaveAttribute("target", "_blank");
+  await expect(githubLink.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+  const footerProfiles = page.getByRole("navigation", {
+    name: "Professional profiles",
+  });
+  await expect(
+    footerProfiles.getByRole("link", { name: /^LinkedIn/ }),
+  ).toHaveAttribute("href", "https://www.linkedin.com/in/alex-bertrand/");
+  await expect(
+    footerProfiles.getByRole("link", { name: /^GitHub/ }),
+  ).toHaveAttribute("href", "https://github.com/ambertrand");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const mobileNavigation = page.getByRole("navigation", {
     name: "Mobile navigation",
@@ -137,10 +171,9 @@ test("projects stays a separate page and its navigation returns to home sections
     .getByRole("link", { name: "Contact", exact: true })
     .click();
   await expect(page).toHaveURL(/\/#contact$/);
-  await expect(page.getByRole("link", { name: "Email Alex" })).toHaveAttribute(
-    "href",
-    "mailto:alex.m.bertrand@gmail.com",
-  );
+  await expect(
+    page.getByRole("link", { name: "alex.m.bertrand@gmail.com" }),
+  ).toHaveAttribute("href", "mailto:alex.m.bertrand@gmail.com");
 });
 
 test("the navigation divider meets non-text contrast in both themes", async ({

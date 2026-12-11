@@ -34,9 +34,11 @@ export const professionalLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/alex-bertrand/",
+    ctaLabel: "linkedin.com/in/alex-bertrand/",
   },
   {
     label: "GitHub",
     href: "https://github.com/ambertrand",
+    ctaLabel: "github.com/ambertrand",
   },
 ] as const;
