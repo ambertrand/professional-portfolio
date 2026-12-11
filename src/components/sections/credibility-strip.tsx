@@ -17,10 +17,7 @@ const credentials = [
 
 export function CredibilityStrip() {
   return (
-    <section
-      aria-label="Professional highlights"
-      className="container-page"
-    >
+    <section aria-label="Professional highlights" className="container-page">
       <ul className="bg-secondary grid gap-5 rounded-xl px-5 py-5 text-center sm:grid-cols-3 sm:gap-4">
         {credentials.map(({ label, value }) => (
           <li key={value}>

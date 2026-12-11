@@ -19,19 +19,19 @@ export const experience: readonly Experience[] = [
     icon: ShieldCheck,
     title: "Security",
     description:
-    "Designed and built secure authentication and account management workflows with role-based access controls and NIST-aligned password security.",
+      "Designed and built secure authentication and account management workflows with role-based access controls and NIST-aligned password security.",
   },
   {
     icon: RefreshCw,
     title: "Application Modernization",
     description:
-    "Transformed a legacy application through framework migrations to improve mobile responsiveness, maintainability, and overall frontend architecture.",
+      "Transformed a legacy application through framework migrations to improve mobile responsiveness, maintainability, and overall frontend architecture.",
   },
   {
     icon: Cloud,
     title: "Cloud Infrastructure",
     description:
-    "Migrated production applications to distributed AWS infrastructure to improve scalability, fault tolerance, and high availability.",
+      "Migrated production applications to distributed AWS infrastructure to improve scalability, fault tolerance, and high availability.",
   },
   {
     icon: Layers,

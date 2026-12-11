@@ -18,39 +18,27 @@ export function ExperienceSection() {
             Career highlights
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-5
-                        sm:grid-cols-2 lg:grid-cols-3">
-          {experience.map(
-            ({ icon: Icon, title, description }) => (
-              <Card
-                key={title}
-                className="h-full shadow-none border-primary/40
-                           transition-colors duration-200"
-              >
-                <CardHeader className="space-y-4">
-                  <div className="flex size-12 items-center
-                                  justify-center rounded-lg
-                                  bg-secondary text-primary">
-                    <Icon
-                      className="size-6"
-                      aria-hidden="true"
-                    />
-                  </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {experience.map(({ icon: Icon, title, description }) => (
+            <Card
+              key={title}
+              className="border-primary/40 h-full shadow-none transition-colors duration-200"
+            >
+              <CardHeader className="space-y-4">
+                <div className="bg-secondary text-primary flex size-12 items-center justify-center rounded-lg">
+                  <Icon className="size-6" aria-hidden="true" />
+                </div>
 
-                  <CardTitle className="text-lg">
-                    {title}
-                  </CardTitle>
-                </CardHeader>
+                <CardTitle className="text-lg">{title}</CardTitle>
+              </CardHeader>
 
-                <CardContent>
-                  <p className="text-sm leading-relaxed
-                                text-muted-foreground">
-                    {description}
-                  </p>
-                </CardContent>
-              </Card>
-            )
-          )}
+              <CardContent>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {description}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
