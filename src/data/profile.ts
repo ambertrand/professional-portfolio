@@ -4,11 +4,14 @@ export const profile = {
   title: "Full-Stack Software Engineer",
   email: "alex.m.bertrand@gmail.com",
   yearsExperience: 5,
-  headline: "Hi, I'm Alex. I build software that matters.",
+  headline: "Full-stack systems, built for people and engineered to last.",
   summary:
-    "Full-Stack Software Engineer with 5 years of experience designing, developing, and modernizing scalable web applications across frontend and backend systems. Proficient in TypeScript, JavaScript, React, Angular, Node.js, Python, and AWS, with hands-on experience in REST API development, serverless architecture, authentication, and cloud infrastructure. Experienced in delivering end-to-end features, modernizing legacy systems, and troubleshooting production applications. Focused on building secure, maintainable, high-performance solutions that enhance user experience and support business objectives.",
-  about:
-    "I design, develop, and modernize scalable web applications across frontend and backend systems. My work spans REST API development, serverless architecture, authentication, cloud infrastructure, and production troubleshooting. I focus on building secure, maintainable solutions that improve the experience for users.",
+    "Hi, I'm Alex Bertrand. I'm focused on full-stack development. I specialize in scalable applications, secure APIs, and cloud-native infrastructure.",
+  about: [
+    "Full-Stack Software Engineer with 5 years of experience designing, developing, and modernizing scalable web applications across frontend and backend systems. My work spans TypeScript, React, Angular, Node.js, Python, and AWS.",
+    "I’ve modernized legacy applications, developed serverless services, worked on AWS infrastructure, and helped diagnose production issues.",
+    "Outside of engineering, I’m a former collegiate alpine ski racer and enjoy golf, running, cycling, and travel. I studied Recreation Management & Policy at the University of New Hampshire, with a minor in Business Administration. I also completed UNH Coding Boot Camp’s Full-Stack Development Certificate and am an Umbraco Certified Master.",
+  ],
   interests: [
     "Former collegiate alpine ski racer",
     "Golf enthusiast",

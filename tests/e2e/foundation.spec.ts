@@ -9,8 +9,11 @@ test("the homepage sections and navigation work on mobile", async ({
 
   await expect(
     page.getByRole("heading", {
-      name: "Hi, I'm Alex. I build software that matters.",
+      name: "Full-stack systems, built for people and engineered to last.",
     }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Open to new opportunities", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
@@ -18,6 +21,14 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(
     page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
   ).toHaveAttribute("src", "/images/Alex-headshot.jpg");
+  await expect(
+    page.getByRole("heading", { name: "A few things I've built" }),
+  ).toHaveCount(0);
+  const exploreWorkLink = page.getByRole("link", { name: "Explore my work" });
+  await expect(exploreWorkLink).toHaveAttribute("href", "/projects/");
+  await expect(exploreWorkLink.locator("svg.lucide-folder-open")).toHaveCount(
+    1,
+  );
   const emailLinks = page.getByRole("link", {
     name: "alex.m.bertrand@gmail.com",
   });
@@ -101,6 +112,20 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(
     page.getByRole("heading", { name: "A little about how I work" }),
   ).toBeVisible();
+  const aboutSection = page.locator("#about");
+  await expect(aboutSection.locator("p")).toHaveCount(4);
+  await expect(aboutSection.locator("p").nth(1)).toHaveText(
+    "Full-Stack Software Engineer with 5 years of experience designing, developing, and modernizing scalable web applications across frontend and backend systems. My work spans TypeScript, React, Angular, Node.js, Python, and AWS.",
+  );
+  await expect(aboutSection.locator("p").nth(2)).toHaveText(
+    "I’ve modernized legacy applications, developed serverless services, worked on AWS infrastructure, and helped diagnose production issues.",
+  );
+  await expect(aboutSection.locator("p").nth(3)).toHaveText(
+    "Outside of engineering, I’m a former collegiate alpine ski racer and enjoy golf, running, cycling, and travel. I studied Recreation Management & Policy at the University of New Hampshire, with a minor in Business Administration. I also completed UNH Coding Boot Camp’s Full-Stack Development Certificate and am an Umbraco Certified Master.",
+  );
+  await expect(
+    aboutSection.getByRole("heading", { name: "Engineering philosophy" }),
+  ).toHaveCount(0);
 
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   await page.getByRole("link", { name: "Expertise" }).click();

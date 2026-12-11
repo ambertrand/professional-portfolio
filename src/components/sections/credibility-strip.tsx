@@ -1,20 +1,34 @@
 import { profile } from "@/data/profile";
 
 const credentials = [
-  `${profile.yearsExperience} years of experience`,
-  "Full-stack engineering",
-  "AWS & cloud infrastructure",
+  {
+    value: `${profile.yearsExperience}+`,
+    label: "Years of experience",
+  },
+  {
+    value: "Full stack",
+    label: "End-to-end engineering",
+  },
+  {
+    value: "AWS",
+    label: "Cloud & infrastructure",
+  },
 ];
 
 export function CredibilityStrip() {
   return (
     <section
       aria-label="Professional highlights"
-      className="bg-secondary text-secondary-foreground"
+      className="container-page"
     >
-      <ul className="container-page grid gap-4 py-6 text-center text-sm font-semibold sm:grid-cols-3 sm:text-base">
-        {credentials.map((credential) => (
-          <li key={credential}>{credential}</li>
+      <ul className="bg-secondary grid gap-5 rounded-xl px-5 py-5 text-center sm:grid-cols-3 sm:gap-4">
+        {credentials.map(({ label, value }) => (
+          <li key={value}>
+            <p className="text-primary text-2xl leading-tight font-bold">
+              {value}
+            </p>
+            <p className="text-muted-foreground mt-1 text-xs">{label}</p>
+          </li>
         ))}
       </ul>
     </section>
