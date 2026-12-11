@@ -21,12 +21,8 @@ test("the homepage sections and navigation work on mobile", async ({
   const emailLinks = page.getByRole("link", {
     name: "alex.m.bertrand@gmail.com",
   });
-  await expect(emailLinks).toHaveCount(2);
-  await expect(emailLinks.first()).toHaveAttribute(
-    "href",
-    "mailto:alex.m.bertrand@gmail.com",
-  );
-  await expect(emailLinks.last()).toHaveAttribute(
+  await expect(emailLinks).toHaveCount(1);
+  await expect(emailLinks).toHaveAttribute(
     "href",
     "mailto:alex.m.bertrand@gmail.com",
   );
