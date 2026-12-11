@@ -2,8 +2,6 @@ import Link from "next/link";
 import { MobileNavigation } from "@/components/layout/mobile-navigation";
 import { NavigationLinks } from "@/components/layout/navigation-links";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { profile } from "@/data/profile";
 
 export function SiteHeader() {
   return (
@@ -16,13 +14,10 @@ export function SiteHeader() {
         >
           AB
         </Link>
-        <nav aria-label="Main navigation" className="hidden md:block">
-          <NavigationLinks />
-        </nav>
-        <div className="flex items-center gap-2">
-          <Button asChild className="hidden sm:inline-flex" variant="outline">
-            <a href={`mailto:${profile.email}`}>Contact</a>
-          </Button>
+        <div className="ml-auto flex items-center gap-3">
+          <nav aria-label="Main navigation" className="hidden md:block">
+            <NavigationLinks />
+          </nav>
           <ThemeToggle />
           <MobileNavigation />
         </div>

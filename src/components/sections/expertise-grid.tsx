@@ -6,6 +6,8 @@ export function ExpertiseGrid() {
     <section
       aria-labelledby="expertise-title"
       className="container-page py-16 md:py-20"
+      id="expertise"
+      tabIndex={-1}
     >
       <div className="mb-8 max-w-2xl">
         <p className="text-primary mb-2 text-sm font-semibold tracking-wide uppercase">

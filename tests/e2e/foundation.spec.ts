@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the exported preview is reachable and navigation works on mobile", async ({
+test("the homepage sections and navigation work on mobile", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -31,16 +31,50 @@ test("the exported preview is reachable and navigation works on mobile", async (
     "mailto:alex.m.bertrand@gmail.com",
   );
   await page.getByRole("button", { name: "Open navigation menu" }).click();
+  const mobileNavigation = page.getByRole("navigation", {
+    name: "Mobile navigation",
+  });
+  await expect(mobileNavigation).toBeVisible();
+  await expect(mobileNavigation.getByRole("link")).toHaveText([
+    "Experience",
+    "Expertise",
+    "About",
+    "Contact",
+    "Projects",
+    "Résumé",
+  ]);
   await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }),
+    mobileNavigation.getByRole("link", { name: "Contact", exact: true }),
+  ).toHaveAttribute("href", "/#contact");
+  await mobileNavigation
+    .getByRole("link", { name: "Contact", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(
+    page.getByRole("heading", { name: "Let's talk about what's next." }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Contact", exact: true }),
-  ).toHaveAttribute("href", "mailto:alex.m.bertrand@gmail.com");
+
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
   await page.getByRole("link", { name: "About" }).click();
-  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page).toHaveURL(/\/#about$/);
   await expect(
     page.getByRole("heading", { name: "A little about how I work" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await page.getByRole("link", { name: "Expertise" }).click();
+  await expect(page).toHaveURL(/\/#expertise$/);
+  await expect(
+    page.getByRole("heading", { name: "Tools and technologies" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await page.getByRole("link", { name: "Experience" }).click();
+  await expect(page).toHaveURL(/\/#experience$/);
+  await expect(
+    page.getByText(
+      "Engineered secure authentication and account-management workflows, including role-based access controls, domain whitelisting, automated organization association, and NIST-aligned password security.",
+    ),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Toggle color theme" }).click();
@@ -49,21 +83,11 @@ test("the exported preview is reachable and navigation works on mobile", async (
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("the résumé and experience pages use the approved PDF content", async ({
-  page,
-  request,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/experience/");
-
-  await expect(
-    page.getByRole("heading", { name: "Software Engineer" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Front-End Engineer I" }),
-  ).toBeVisible();
-
+test("the résumé page and PDF remain available", async ({ page, request }) => {
   await page.goto("/resume/");
+  await expect(
+    page.getByRole("heading", { name: "Alexander M. Bertrand" }),
+  ).toBeVisible();
   const resumeDownload = page.getByRole("link", {
     name: "Download résumé (PDF)",
   });
@@ -78,24 +102,131 @@ test("the résumé and experience pages use the approved PDF content", async ({
   expect(pdfResponse.headers()["content-type"]).toContain("application/pdf");
 });
 
-test("the home page fits a 320px viewport without horizontal scrolling", async ({
+test("projects stays a separate page and its navigation returns to home sections", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/projects/");
+  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
 
-  const dimensions = await page.evaluate(() => ({
-    clientWidth: document.documentElement.clientWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-  }));
-  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  const mainNavigation = page.getByRole("navigation", {
+    name: "Main navigation",
+  });
+  await expect(mainNavigation.locator('li[aria-hidden="true"]')).toHaveCount(1);
+  await expect(mainNavigation.getByRole("link")).toHaveText([
+    "Experience",
+    "Expertise",
+    "About",
+    "Contact",
+    "Projects",
+    "Résumé",
+  ]);
+  await expect(
+    mainNavigation.getByRole("link", { name: "Projects" }),
+  ).toHaveAttribute("data-variant", "outline");
+  await expect(
+    mainNavigation.getByRole("link", { name: "Résumé" }),
+  ).toHaveAttribute("data-variant", "outline");
+  await expect(
+    mainNavigation.getByRole("link", { name: "Contact" }),
+  ).not.toHaveAttribute("data-variant");
+
+  await mainNavigation.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/#about$/);
+  await expect(
+    page.getByRole("heading", { name: "A little about how I work" }),
+  ).toBeVisible();
+
+  await mainNavigation
+    .getByRole("link", { name: "Contact", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.getByRole("link", { name: "Email Alex" })).toHaveAttribute(
+    "href",
+    "mailto:alex.m.bertrand@gmail.com",
+  );
 });
 
-test("unknown paths return the static not-found page", async ({ page }) => {
-  const response = await page.goto("/not-a-published-route/");
+test("the navigation divider meets non-text contrast in both themes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
 
-  expect(response?.status()).toBe(404);
-  await expect(
-    page.getByRole("heading", { name: "Page not found" }),
-  ).toBeVisible();
+  const divider = page.locator(
+    'header nav[aria-label="Main navigation"] li[aria-hidden="true"] span',
+  );
+  const readContrast = () =>
+    divider.evaluate((element) => {
+      const header = element.closest("header");
+      if (!header) {
+        throw new Error("Navigation divider is outside the site header");
+      }
+
+      const parseRgb = (color: string): [number, number, number] => {
+        const values = color.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/);
+        if (!values) {
+          throw new Error(`Unexpected computed color: ${color}`);
+        }
+        return [Number(values[1]), Number(values[2]), Number(values[3])];
+      };
+      const toLinear = (value: number) => {
+        const channel = value / 255;
+        return channel <= 0.04045
+          ? channel / 12.92
+          : ((channel + 0.055) / 1.055) ** 2.4;
+      };
+      const luminance = ([red, green, blue]: [number, number, number]) =>
+        0.2126 * toLinear(red) +
+        0.7152 * toLinear(green) +
+        0.0722 * toLinear(blue);
+
+      const dividerStyle = getComputedStyle(element);
+      const alpha = Number(dividerStyle.opacity);
+      const [red, green, blue] = parseRgb(dividerStyle.backgroundColor);
+      const background = parseRgb(getComputedStyle(header).backgroundColor);
+      const composite: [number, number, number] = [
+        red * alpha + background[0] * (1 - alpha),
+        green * alpha + background[1] * (1 - alpha),
+        blue * alpha + background[2] * (1 - alpha),
+      ];
+      const dividerLuminance = luminance(composite);
+      const backgroundLuminance = luminance(background);
+      const lighter = Math.max(dividerLuminance, backgroundLuminance);
+      const darker = Math.min(dividerLuminance, backgroundLuminance);
+
+      return (lighter + 0.05) / (darker + 0.05);
+    });
+
+  expect(await readContrast()).toBeGreaterThanOrEqual(3);
+  await page.getByRole("button", { name: "Toggle color theme" }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  expect(await readContrast()).toBeGreaterThanOrEqual(3);
+});
+
+test("the homepage fits mobile and tablet widths without horizontal scrolling", async ({
+  page,
+}) => {
+  for (const width of [320, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  }
+});
+
+test("removed section routes and unknown paths return the static not-found page", async ({
+  page,
+}) => {
+  for (const path of ["/about/", "/experience/", "/not-a-published-route/"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: "Page not found" }),
+    ).toBeVisible();
+  }
 });

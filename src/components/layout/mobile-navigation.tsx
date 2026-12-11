@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
 import { NavigationLinks } from "@/components/layout/navigation-links";
 import {
@@ -10,7 +10,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { profile } from "@/data/profile";
 
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
@@ -36,14 +35,6 @@ export function MobileNavigation() {
         <SheetTitle className="px-4 pt-4 text-left">Navigation</SheetTitle>
         <nav aria-label="Mobile navigation" className="px-2">
           <NavigationLinks onNavigate={() => setOpen(false)} />
-          <a
-            className="text-foreground/80 hover:text-primary focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
-            href={`mailto:${profile.email}`}
-            onClick={() => setOpen(false)}
-          >
-            <Mail aria-hidden="true" className="size-4" />
-            Contact
-          </a>
         </nav>
       </SheetContent>
     </Sheet>

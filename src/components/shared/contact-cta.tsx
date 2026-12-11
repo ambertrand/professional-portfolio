@@ -7,6 +7,8 @@ export function ContactCTA() {
     <section
       aria-labelledby="contact-title"
       className="container-page py-16 md:py-20"
+      id="contact"
+      tabIndex={-1}
     >
       <div className="bg-primary text-primary-foreground rounded-2xl px-6 py-10 sm:px-10 md:py-12">
         <div className="max-w-2xl">
