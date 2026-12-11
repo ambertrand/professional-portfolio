@@ -1,37 +1,54 @@
+import {
+  Layers,
+  ShieldCheck,
+  Cloud,
+  RefreshCw,
+  Server,
+  type LucideIcon,
+  ChartNoAxesCombined,
+} from "lucide-react";
+
 export type Experience = {
-  company: string;
-  location: string;
-  role: string;
-  dates: string;
-  contributions: readonly string[];
+  icon: LucideIcon;
+  title: string;
+  description: string;
 };
 
 export const experience: readonly Experience[] = [
   {
-    company: "The ATOM Group",
-    location: "Portsmouth, NH",
-    role: "Software Engineer",
-    dates: "June 2023 – October 2026",
-    contributions: [
-      "Engineered secure authentication and account-management workflows, including role-based access controls, domain whitelisting, automated organization association, and NIST-aligned password security.",
-      "Modernized legacy PHP functionality to Angular for a gaming platform, improving mobile responsiveness, maintainability, and frontend architecture.",
-      "Developed and maintained serverless backend services using Python and AWS Lambda.",
-      "Implemented and migrated production AWS infrastructure using EC2, RDS, and EFS, and integrated Pingdom monitoring.",
-      "Diagnosed production issues using AWS CloudWatch and Sentry.",
-      "Collaborated on PostHog event tracking for an AI-powered résumé analysis platform built with Next.js and Supabase.",
-      "Developed full-stack modules for role management and donor tracking, connecting interfaces with backend services and persistent data storage.",
-    ],
+    icon: ShieldCheck,
+    title: "Security",
+    description:
+    "Designed and built secure authentication and account management workflows with role-based access controls and NIST-aligned password security.",
   },
   {
-    company: "SilverTech",
-    location: "Manchester, NH",
-    role: "Front-End Engineer I",
-    dates: "December 2021 – June 2023",
-    contributions: [
-      "Developed reusable, framework-agnostic web components using TypeScript and StencilJS.",
-      "Worked with design, product, and backend teams to implement production features from business requirements and UI/UX designs.",
-      "Contributed to Agile development through peer reviews, technical problem-solving, and iterative feature delivery.",
-      "Delivered frontend features across enterprise web applications with differing architectures and customer requirements.",
-    ],
+    icon: RefreshCw,
+    title: "Application Modernization",
+    description:
+    "Transformed a legacy application through framework migrations to improve mobile responsiveness, maintainability, and overall frontend architecture.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Infrastructure",
+    description:
+    "Migrated production applications to distributed AWS infrastructure to improve scalability, fault tolerance, and high availability.",
+  },
+  {
+    icon: Layers,
+    title: "End-to-End",
+    description:
+      "Engineered end-to-end application features by integrating user-facing interfaces, backend services, and databases to streamline workflows.",
+  },
+  {
+    icon: Server,
+    title: "Serverless",
+    description:
+      "Developed scalable serverless backend services using Python and AWS Lambda to support reliable cloud-native applications.",
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: "Product Analytics & Insights",
+    description:
+      "Integrated event tracking and analytics to provide actionable insights into user behavior and feature engagement.",
   },
 ];

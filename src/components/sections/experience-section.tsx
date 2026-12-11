@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge";
 import { experience } from "@/data/experience";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 
 export function ExperienceSection() {
   return (
@@ -12,35 +12,46 @@ export function ExperienceSection() {
       <div className="container-page">
         <div className="mb-8">
           <p className="text-primary mb-2 text-sm font-semibold tracking-wide uppercase">
-            Career
+            Experience
           </p>
           <h2 className="text-3xl font-bold" id="experience-title">
-            Experience
+            Career highlights
           </h2>
         </div>
-        <ol className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5
+                        sm:grid-cols-2 lg:grid-cols-3">
           {experience.map(
-            ({ company, contributions, dates, location, role }) => (
-              <li
-                className="border-border bg-card rounded-xl border p-6"
-                key={company}
+            ({ icon: Icon, title, description }) => (
+              <Card
+                key={title}
+                className="h-full shadow-none border-primary/40
+                           transition-colors duration-200"
               >
-                <Badge className="mb-3" variant="outline">
-                  {dates}
-                </Badge>
-                <h3 className="text-lg font-semibold">{role}</h3>
-                <p className="text-muted-foreground mt-1">
-                  {company} · {location}
-                </p>
-                <ul className="text-muted-foreground marker:text-primary mt-4 list-disc space-y-2 pl-5">
-                  {contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
-                </ul>
-              </li>
-            ),
+                <CardHeader className="space-y-4">
+                  <div className="flex size-12 items-center
+                                  justify-center rounded-lg
+                                  bg-secondary text-primary">
+                    <Icon
+                      className="size-6"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <CardTitle className="text-lg">
+                    {title}
+                  </CardTitle>
+                </CardHeader>
+
+                <CardContent>
+                  <p className="text-sm leading-relaxed
+                                text-muted-foreground">
+                    {description}
+                  </p>
+                </CardContent>
+              </Card>
+            )
           )}
-        </ol>
+        </div>
       </div>
     </section>
   );
