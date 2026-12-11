@@ -14,13 +14,12 @@ describe("portfolio content", () => {
     }
   });
 
-  it("includes dated experience entries with contribution details", () => {
+  it("includes experience highlights with icons and descriptions", () => {
     expect(experience.length).toBeGreaterThan(0);
-    for (const role of experience) {
-      expect(role.company).not.toBe("");
-      expect(role.role).not.toBe("");
-      expect(role.dates).not.toBe("");
-      expect(role.contributions.length).toBeGreaterThan(0);
+    for (const { description, icon, title } of experience) {
+      expect(icon).toBeDefined();
+      expect(title).not.toBe("");
+      expect(description).not.toBe("");
     }
   });
 });
