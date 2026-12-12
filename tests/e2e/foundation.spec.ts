@@ -155,17 +155,32 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("the résumé page and PDF remain available", async ({ page, request }) => {
+test("the résumé page, download link, and PDF remain available", async ({
+  page,
+  request,
+}) => {
   await page.goto("/resume/");
   await expect(
     page.getByRole("heading", { name: "Alexander M. Bertrand" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Professional Summary" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "The ATOM Group – Portsmouth, NH" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Full-Stack Software Engineer with 5 years of experience designing, developing, and modernizing scalable web applications across frontend and backend systems.",
+      { exact: false },
+    ),
+  ).toBeVisible();
   const resumeDownload = page.getByRole("link", {
-    name: "Download résumé (PDF)",
+    name: "Download resume",
   });
   await expect(resumeDownload).toHaveAttribute(
     "href",
-    "/resume/Alexander_Bertrand_resume.pdf",
+    "https://docs.google.com/document/d/1a9UCk6vRVvqXSq5vu7NFlonIkJSpCcX1dwlFVhdbV5U/export?format=pdf",
   );
   const pdfResponse = await request.get(
     "/resume/Alexander_Bertrand_resume.pdf",
