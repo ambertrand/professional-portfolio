@@ -20,7 +20,7 @@ test("the homepage sections and navigation work on mobile", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
-  ).toHaveAttribute("src", "/images/Alex-headshot.jpg");
+  ).toHaveAttribute("src", "/images/headshot_2026.jpg");
   await expect(
     page.getByRole("heading", { name: "A few things I've built" }),
   ).toHaveCount(0);
@@ -88,12 +88,12 @@ test("the homepage sections and navigation work on mobile", async ({
   });
   await expect(mobileNavigation).toBeVisible();
   await expect(mobileNavigation.getByRole("link")).toHaveText([
-    "Experience",
     "Expertise",
+    "Experience",
     "About",
     "Contact",
     "Projects",
-    "Résumé",
+    "Resume",
   ]);
   await expect(
     mobileNavigation.getByRole("link", { name: "Contact", exact: true }),
@@ -113,15 +113,19 @@ test("the homepage sections and navigation work on mobile", async ({
     page.getByRole("heading", { name: "A little about how I work" }),
   ).toBeVisible();
   const aboutSection = page.locator("#about");
-  await expect(aboutSection.locator("p")).toHaveCount(4);
-  await expect(aboutSection.locator("p").nth(1)).toHaveText(
-    "Full-Stack Software Engineer with 5 years of experience designing, developing, and modernizing scalable web applications across frontend and backend systems. My work spans TypeScript, React, Angular, Node.js, Python, and AWS.",
+  const aboutParagraphs = aboutSection.locator("div.space-y-4 > p");
+  await expect(aboutParagraphs).toHaveCount(4);
+  await expect(aboutParagraphs.nth(0)).toHaveText(
+    "I'm a full-stack software engineer with five years of experience designing, developing, and modernizing web applications and cloud-based systems. I enjoy solving complex problems, turning ideas into practical solutions, and building software that is reliable, scalable, and intuitive for the people who use it. My technical experience spans TypeScript, React, Angular, Node.js, C#, Python, PHP and AWS, allowing me to contribute across the entire software development lifecycle.",
   );
-  await expect(aboutSection.locator("p").nth(2)).toHaveText(
-    "I’ve modernized legacy applications, developed serverless services, worked on AWS infrastructure, and helped diagnose production issues.",
+  await expect(aboutParagraphs.nth(1)).toHaveText(
+    "Throughout my career, I've had the opportunity to modernize legacy applications, engineer secure authentication systems, develop serverless backend services, migrate production cloud infrastructure, and integrate product analytics. What I enjoy most about software engineering is the combination of creativity, analytical thinking, and continuous learning. I'm particularly drawn to opportunities where I can take ownership of technical challenges, collaborate with others, and build meaningful solutions that deliver lasting value.",
   );
-  await expect(aboutSection.locator("p").nth(3)).toHaveText(
-    "Outside of engineering, I’m a former collegiate alpine ski racer and enjoy golf, running, cycling, and travel. I studied Recreation Management & Policy at the University of New Hampshire, with a minor in Business Administration. I also completed UNH Coding Boot Camp’s Full-Stack Development Certificate and am an Umbraco Certified Master.",
+  await expect(aboutParagraphs.nth(2)).toHaveText(
+    "My path into software engineering was somewhat unconventional. I graduated from the University of New Hampshire with a degree in Recreation Management and Policy and a minor in Business Administration. I later pursued my interest in technology by completing UNH's Coding Boot Camp, earning a Full-Stack Development Certificate. I'm also an Umbraco Certified Master.",
+  );
+  await expect(aboutParagraphs.nth(3)).toHaveText(
+    "Outside of engineering, I'm a former collegiate alpine ski racer with a passion for running, cycling, golf, and travel. My love of endurance sports has even taken me to Sydney, Australia, twice to run marathons. Whether I'm training for a race, exploring a new destination, or learning a new technology, I enjoy challenging myself and finding opportunities to grow. The discipline, adaptability, and perseverance I've developed through athletics are qualities I also bring to my work as a software engineer.",
   );
   await expect(
     aboutSection.getByRole("heading", { name: "Engineering philosophy" }),
@@ -145,7 +149,7 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(
     page.getByText(
-      "Engineered secure authentication and account-management workflows, including role-based access controls, domain whitelisting, automated organization association, and NIST-aligned password security.",
+      "Designed and built secure authentication and account management workflows with role-based access controls and NIST-aligned password security.",
     ),
   ).toBeVisible();
 
@@ -201,18 +205,18 @@ test("projects stays a separate page and its navigation returns to home sections
   });
   await expect(mainNavigation.locator('li[aria-hidden="true"]')).toHaveCount(1);
   await expect(mainNavigation.getByRole("link")).toHaveText([
-    "Experience",
     "Expertise",
+    "Experience",
     "About",
     "Contact",
     "Projects",
-    "Résumé",
+    "Resume",
   ]);
   await expect(
     mainNavigation.getByRole("link", { name: "Projects" }),
   ).toHaveAttribute("data-variant", "outline");
   await expect(
-    mainNavigation.getByRole("link", { name: "Résumé" }),
+    mainNavigation.getByRole("link", { name: "Resume" }),
   ).toHaveAttribute("data-variant", "outline");
   await expect(
     mainNavigation.getByRole("link", { name: "Contact" }),
