@@ -8,14 +8,14 @@ export function AboutSection() {
       id="about"
       tabIndex={-1}
     >
-      <div className="max-w-3xl">
+      <div className="mx-auto max-w-3xl">
         <p className="text-primary mb-2 text-sm font-semibold tracking-wide uppercase">
           About me
         </p>
         <h2 className="text-3xl font-bold" id="about-title">
           A little about how I work
         </h2>
-        <div className="text-muted-foreground mt-6 space-y-4 text-lg leading-relaxed">
+        <div className="text-muted-foreground mx-auto mt-6 max-w-3xl space-y-4 text-left text-lg leading-relaxed">
           {profile.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

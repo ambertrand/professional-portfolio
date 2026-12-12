@@ -29,7 +29,7 @@ export function Hero() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/resume/">Download Résumé</Link>
+            <Link href="/resume/">Download Resume</Link>
           </Button>
         </div>
         <p className="text-muted-foreground mt-4 text-sm">

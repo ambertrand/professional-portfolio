@@ -13,9 +13,9 @@ export default function HomePage() {
       <main id="main-content">
         <Hero />
         <CredibilityStrip />
-        <AboutSection />
-        <ExperienceSection />
         <ExpertiseGrid />
+        <ExperienceSection />
+        <AboutSection />
         <PersonalInterests />
         <ContactCTA />
       </main>
