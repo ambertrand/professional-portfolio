@@ -193,6 +193,48 @@ test("the résumé page, download link, and PDF remain available", async ({
   expect(pdfResponse.headers()["content-type"]).toContain("application/pdf");
 });
 
+test("site icons and mobile manifest assets are linked and served", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+
+  await expect(
+    page.locator('head link[rel="icon"][href*="favicon.ico"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('head link[rel="icon"][href*="icon.svg"]'),
+  ).toHaveCount(1);
+  await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveCount(
+    1,
+  );
+  await expect(page.locator('head link[rel="manifest"]')).toHaveAttribute(
+    "href",
+    "/manifest.webmanifest",
+  );
+
+  for (const path of [
+    "/favicon.ico",
+    "/icon.svg",
+    "/apple-icon.png",
+    "/icon-192.png",
+    "/icon-512.png",
+  ]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+  }
+
+  const manifestResponse = await request.get("/manifest.webmanifest");
+  expect(manifestResponse.status()).toBe(200);
+  const manifest = await manifestResponse.json();
+  expect(manifest.icons).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ src: "/icon-192.png", sizes: "192x192" }),
+      expect.objectContaining({ src: "/icon-512.png", sizes: "512x512" }),
+    ]),
+  );
+});
+
 test("projects stays a separate page and its navigation returns to home sections", async ({
   page,
 }) => {
