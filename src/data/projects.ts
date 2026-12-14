@@ -1,49 +1,60 @@
 export type ProjectStatus = "In development" | "Completed";
 
+export type ProjectLink = string | { disabled: true };
+
 export type FeaturedProject = {
   slug: string;
   title: string;
   summary: string;
   status: ProjectStatus;
   technologies: readonly string[];
-  links: {
-    source: string;
-    live?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  links?: {
+    source?: string;
+    live?: ProjectLink;
   };
 };
 
-export const featuredProjects: readonly FeaturedProject[] = [
-  {
-    slug: "little-plans-around-here",
-    title: "Little Plans Around Here",
-    summary: "Discover kid-friendly events and activities near you.",
-    status: "In development",
-    technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
-    links: {
-      source: "https://github.com/Alpine-Tech-Devs/local-eye",
-      live: "https://www.littleplansaroundhere.com",
-    },
+const littlePlansAroundHere = {
+  slug: "little-plans-around-here",
+  title: "Little Plans Around Here",
+  summary:
+    "Discover kid-friendly events and activities near you in Seacoast NH & ME.",
+  status: "Completed",
+  technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
+  image: {
+    src: "/images/little-plans-screenshot.png",
+    alt: "Little Plans Around Here homepage for family-friendly activities in Seacoast Maine and New Hampshire.",
+    width: 1485,
+    height: 768,
   },
-  {
-    slug: "password-generator",
-    title: "Password Generator",
-    summary: "Generate a random password based on the criteria selected.",
-    status: "Completed",
-    technologies: ["HTML", "CSS", "JavaScript", "Font Awesome"],
-    links: {
-      source: "https://github.com/ambertrand/PW-Generator",
-      live: "https://ambertrand.github.io/PW-Generator/",
-    },
+  links: {
+    source: "https://github.com/Alpine-Tech-Devs/local-eye",
+    live: "https://www.littleplansaroundhere.com",
   },
-  {
-    slug: "insect-game",
-    title: "Insect Game",
-    summary: "Test your skills at squashing all the bugs!",
-    status: "Completed",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    links: {
-      source: "https://github.com/ambertrand/Insect-Game",
-      live: "https://ambertrand.github.io/Insect-Game/",
-    },
+} satisfies FeaturedProject;
+
+const lastMiles = {
+  slug: "last-miles",
+  title: "Last Miles",
+  summary:
+    "A running-shoe analytics product currently in development. More details will be added as the product takes shape.",
+  status: "In development",
+  technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
+  links: {
+    source: "https://github.com/ambertrand/last-miles",
+    live: { disabled: true },
   },
+} satisfies FeaturedProject;
+
+export const projectsPageProjects: readonly FeaturedProject[] = [
+  littlePlansAroundHere,
+  lastMiles,
 ];
+
+export const featuredProjects = projectsPageProjects;

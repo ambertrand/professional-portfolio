@@ -199,6 +199,105 @@ test("projects stays a separate page and its navigation returns to home sections
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/projects/");
   await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Little Plans Around Here" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Last Miles" })).toBeVisible();
+  await expect(page.locator("#main-content [data-slot='card']")).toHaveCount(3);
+  const littlePlansCard = page
+    .locator("#main-content [data-slot='card']")
+    .filter({
+      has: page.getByRole("heading", { name: "Little Plans Around Here" }),
+    });
+  const littlePlansScreenshot = littlePlansCard.getByRole("img", {
+    name: "Little Plans Around Here homepage for family-friendly activities in Seacoast Maine and New Hampshire.",
+  });
+  await expect(littlePlansScreenshot).toBeVisible();
+  await expect(littlePlansScreenshot).toHaveAttribute(
+    "src",
+    "/images/little-plans-screenshot.png",
+  );
+  await expect(littlePlansScreenshot).toHaveJSProperty("naturalWidth", 1485);
+  await expect(
+    page.getByRole("heading", { name: "Password Generator" }),
+  ).toHaveCount(0);
+  await expect(page.getByText("In development", { exact: true })).toHaveCount(
+    1,
+  );
+  await expect(page.getByText("Completed", { exact: true })).toHaveCount(1);
+  const lastMilesCard = page
+    .locator("#main-content [data-slot='card']")
+    .filter({ has: page.getByRole("heading", { name: "Last Miles" }) });
+  const disabledLiveProject = lastMilesCard.locator('[aria-disabled="true"]');
+  await expect(disabledLiveProject).toContainText("Live project");
+  await expect(disabledLiveProject).toHaveAttribute("aria-disabled", "true");
+  await expect(disabledLiveProject).toHaveCSS("opacity", "0.6");
+  await expect(
+    lastMilesCard.getByRole("link", { name: /Live project/ }),
+  ).toHaveCount(0);
+  const githubProjectsLink = page.getByRole("link", {
+    name: /View all my work on GitHub/,
+  });
+  await expect(githubProjectsLink.locator("p").first()).toHaveText(
+    "View all my work on GitHub",
+  );
+  await expect(githubProjectsLink.locator("p").nth(1)).toHaveText(
+    "github.com/ambertrand",
+  );
+  const githubCard = githubProjectsLink.locator("[data-slot='card']");
+  await expect(githubCard).toBeVisible();
+  await expect(githubCard.locator("[data-slot='card-footer']")).toHaveCount(0);
+  await expect(githubProjectsLink).toHaveAttribute(
+    "href",
+    "https://github.com/ambertrand",
+  );
+  await expect(githubProjectsLink).toHaveAttribute("target", "_blank");
+  await expect(githubProjectsLink).toHaveAttribute(
+    "rel",
+    "noopener noreferrer",
+  );
+  const alignment = await githubCard.evaluate((card) => {
+    const icon = card.querySelector("svg.lucide-folder-open");
+    const content = card.querySelector('[data-slot="card-content"]');
+    if (!icon || !content) {
+      throw new Error("The GitHub card is missing its icon or content.");
+    }
+
+    const cardRect = card.getBoundingClientRect();
+    const iconRect = icon.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    return {
+      cardCenterX: cardRect.left + cardRect.width / 2,
+      iconCenterX: iconRect.left + iconRect.width / 2,
+      cardCenterY: cardRect.top + cardRect.height / 2,
+      contentCenterY: contentRect.top + contentRect.height / 2,
+    };
+  });
+  expect(Math.abs(alignment.iconCenterX - alignment.cardCenterX)).toBeLessThan(
+    1,
+  );
+  expect(
+    Math.abs(alignment.contentCenterY - alignment.cardCenterY),
+  ).toBeLessThan(2);
+  const defaultBorderColor = await githubCard.evaluate(
+    (card) => getComputedStyle(card).borderTopColor,
+  );
+  await githubProjectsLink.hover();
+  await expect
+    .poll(() =>
+      githubCard.evaluate((card) => getComputedStyle(card).borderTopColor),
+    )
+    .not.toBe(defaultBorderColor);
+
+  for (const width of [320, 375, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
 
   const mainNavigation = page.getByRole("navigation", {
     name: "Main navigation",
