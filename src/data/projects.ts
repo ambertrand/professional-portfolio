@@ -46,6 +46,12 @@ const lastMiles = {
     "A running-shoe analytics product currently in development. More details will be added as the product takes shape.",
   status: "In development",
   technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
+  image: {
+    src: "/images/last-miles-placeholder.jpg",
+    alt: "Runner's legs and shoes moving along a road.",
+    width: 1152,
+    height: 768,
+  },
   links: {
     source: "https://github.com/ambertrand/last-miles",
     live: { disabled: true },

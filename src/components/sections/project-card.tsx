@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
       {project.image && (
         <Image
           alt={project.image.alt}
-          className="border-border h-auto w-full border-b"
+          className="border-border h-52 w-full border-b object-cover"
           height={project.image.height}
           src={project.image.src}
           width={project.image.width}

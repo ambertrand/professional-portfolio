@@ -35,6 +35,12 @@ describe("portfolio content", () => {
       "https://github.com/ambertrand/last-miles",
     );
     expect(lastMilesProject?.links?.live).toEqual({ disabled: true });
+    expect(lastMilesProject?.image).toEqual({
+      src: "/images/last-miles-placeholder.jpg",
+      alt: "Runner's legs and shoes moving along a road.",
+      width: 1152,
+      height: 768,
+    });
     expect(lastMilesProject?.technologies).toEqual([
       "Next.js",
       "TypeScript",
