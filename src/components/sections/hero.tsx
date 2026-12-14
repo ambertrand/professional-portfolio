@@ -41,6 +41,7 @@ export function Hero() {
           alt="Portrait of Alex Bertrand"
           className="border-border aspect-[4/5] w-full rounded-t-[45%] rounded-b-2xl border object-cover"
           height={600}
+          fetchPriority="high"
           preload
           sizes="(max-width: 767px) 80vw, 36vw"
           src="/images/headshot_2026.webp"

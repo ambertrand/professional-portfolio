@@ -54,34 +54,39 @@ export default function ProjectsPage() {
             worked on — the rest of my work can be viewed on GitHub.
           </p>
         </header>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projectsPageProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-          <a
-            className="group focus-visible:outline-ring block h-full rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4"
-            href={githubProfile.href}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Card className="border-border group-hover:border-primary group-focus-visible:border-primary h-full gap-0 overflow-hidden py-10 shadow-none transition-colors">
-              <CardContent className="flex h-full flex-col items-center justify-center gap-5 text-center">
-                <FolderOpen
-                  aria-hidden="true"
-                  className="text-primary size-8"
-                />
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  View all my work on GitHub
-                </p>
-                <p className="text-primary inline-flex items-center gap-2 text-sm font-semibold">
-                  {githubProfile.ctaLabel}
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </p>
-              </CardContent>
-            </Card>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </div>
+        <section aria-labelledby="project-list-title">
+          <h2 className="sr-only" id="project-list-title">
+            Selected projects
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {projectsPageProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+            <a
+              className="group focus-visible:outline-ring block h-full rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4"
+              href={githubProfile.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Card className="border-border group-hover:border-primary group-focus-visible:border-primary h-full gap-0 overflow-hidden py-10 shadow-none transition-colors">
+                <CardContent className="flex h-full flex-col items-center justify-center gap-5 text-center">
+                  <FolderOpen
+                    aria-hidden="true"
+                    className="text-primary size-8"
+                  />
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    View all my work on GitHub
+                  </p>
+                  <p className="text-primary inline-flex items-center gap-2 text-sm font-semibold">
+                    {githubProfile.ctaLabel}
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </p>
+                </CardContent>
+              </Card>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </section>
       </main>
     </SiteShell>
   );

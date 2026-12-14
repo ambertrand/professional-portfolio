@@ -8,6 +8,9 @@ test("the homepage sections and navigation work on mobile", async ({
   await page.waitForLoadState("networkidle");
 
   await expect(
+    page.getByRole("link", { name: "AB, Alex Bertrand home" }),
+  ).toHaveText("AB");
+  await expect(
     page.getByRole("heading", {
       name: "Full-stack systems, built for people and engineered to last.",
     }),
@@ -21,6 +24,9 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(
     page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
   ).toHaveAttribute("src", "/images/headshot_2026.webp");
+  await expect(
+    page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
+  ).toHaveJSProperty("naturalWidth", 768);
   await expect(
     page.getByRole("heading", { name: "A few things I've built" }),
   ).toHaveCount(0);
@@ -292,7 +298,12 @@ test("projects stays a separate page and its navigation returns to home sections
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/projects/");
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Projects", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Selected projects", level: 2 }),
+  ).toHaveCount(1);
   await expect(
     page.getByRole("heading", { name: "Little Plans Around Here" }),
   ).toBeVisible();

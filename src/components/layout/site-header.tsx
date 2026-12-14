@@ -8,7 +8,7 @@ export function SiteHeader() {
     <header className="border-border bg-background border-b">
       <div className="container-page flex min-h-18 items-center justify-between gap-4">
         <Link
-          aria-label="Alex Bertrand home"
+          aria-label="AB, Alex Bertrand home"
           className="text-primary text-xl font-bold tracking-tight"
           href="/"
         >
