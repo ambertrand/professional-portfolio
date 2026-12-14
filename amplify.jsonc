@@ -1,0 +1,7 @@
+{
+  "name": "professional-portfolio",
+  "routes": {
+    "/about": { "status": 301, "to": "/#about" },
+    "/about/": { "status": 301, "to": "/#about" }
+  }
+}

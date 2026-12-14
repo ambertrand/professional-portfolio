@@ -36,7 +36,7 @@ describe("portfolio content", () => {
     );
     expect(lastMilesProject?.links?.live).toEqual({ disabled: true });
     expect(lastMilesProject?.image).toEqual({
-      src: "/images/last-miles-placeholder.jpg",
+      src: "/images/last-miles-placeholder.webp",
       alt: "Runner's legs and shoes moving along a road.",
       width: 1152,
       height: 768,

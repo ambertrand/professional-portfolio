@@ -17,6 +17,7 @@ export default defineConfig({
   webServer: {
     command: "npm start",
     url: "http://127.0.0.1:4173",
+    env: { NEXT_PUBLIC_SITE_INDEXABLE: "false" },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

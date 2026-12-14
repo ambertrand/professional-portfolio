@@ -28,7 +28,7 @@ const littlePlansAroundHere = {
   status: "Completed",
   technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
   image: {
-    src: "/images/little-plans-screenshot.png",
+    src: "/images/little-plans-screenshot.webp",
     alt: "Little Plans Around Here homepage for family-friendly activities in Seacoast Maine and New Hampshire.",
     width: 1485,
     height: 768,
@@ -47,7 +47,7 @@ const lastMiles = {
   status: "In development",
   technologies: ["Next.js", "TypeScript", "Playwright", "Supabase"],
   image: {
-    src: "/images/last-miles-placeholder.jpg",
+    src: "/images/last-miles-placeholder.webp",
     alt: "Runner's legs and shoes moving along a road.",
     width: 1152,
     height: 768,

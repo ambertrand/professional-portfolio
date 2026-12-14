@@ -20,7 +20,7 @@ test("the homepage sections and navigation work on mobile", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("img", { name: "Portrait of Alex Bertrand" }),
-  ).toHaveAttribute("src", "/images/headshot_2026.jpg");
+  ).toHaveAttribute("src", "/images/headshot_2026.webp");
   await expect(
     page.getByRole("heading", { name: "A few things I've built" }),
   ).toHaveCount(0);
@@ -159,6 +159,58 @@ test("the homepage sections and navigation work on mobile", async ({
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
+test("page metadata and crawl files are generated for the canonical site", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(page).toHaveTitle("Alex Bertrand | Full-Stack Engineer");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://www.alex-bertrand.com/",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://www.alex-bertrand.com/images/og-image.png",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, nofollow",
+  );
+
+  await page.goto("/projects/");
+  await expect(page).toHaveTitle("Projects | Alex Bertrand");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://www.alex-bertrand.com/projects/",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://www.alex-bertrand.com/images/og-image.png",
+  );
+
+  const robotsResponse = await page.request.get(
+    new URL("/robots.txt", page.url()).toString(),
+  );
+  await expect(robotsResponse).toBeOK();
+  expect(await robotsResponse.text()).toContain("Disallow: /");
+  expect(await robotsResponse.text()).toContain(
+    "Sitemap: https://www.alex-bertrand.com/sitemap.xml",
+  );
+
+  const sitemapResponse = await page.request.get(
+    new URL("/sitemap.xml", page.url()).toString(),
+  );
+  await expect(sitemapResponse).toBeOK();
+  expect(await sitemapResponse.text()).toContain(
+    "<loc>https://www.alex-bertrand.com/resume/</loc>",
+  );
+});
+
 test("the résumé page, download link, and PDF remain available", async ({
   page,
   request,
@@ -257,9 +309,9 @@ test("projects stays a separate page and its navigation returns to home sections
   await expect(littlePlansScreenshot).toBeVisible();
   await expect(littlePlansScreenshot).toHaveAttribute(
     "src",
-    "/images/little-plans-screenshot.png",
+    "/images/little-plans-screenshot.webp",
   );
-  await expect(littlePlansScreenshot).toHaveJSProperty("naturalWidth", 1485);
+  await expect(littlePlansScreenshot).toHaveJSProperty("naturalWidth", 1100);
   await expect(
     page.getByRole("heading", { name: "Password Generator" }),
   ).toHaveCount(0);

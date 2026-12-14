@@ -1,6 +1,36 @@
+import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { resume } from "@/data/resume";
+
+export const metadata: Metadata = {
+  title: "Résumé",
+  description:
+    "View Alex Bertrand's résumé and software engineering experience.",
+  alternates: {
+    canonical: "/resume/",
+  },
+  openGraph: {
+    title: "Résumé | Alex Bertrand",
+    description:
+      "View Alex Bertrand's résumé and software engineering experience.",
+    url: "/resume/",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Alex Bertrand, Full-Stack Software Engineer",
+      },
+    ],
+  },
+  twitter: {
+    title: "Résumé | Alex Bertrand",
+    description:
+      "View Alex Bertrand's résumé and software engineering experience.",
+    images: ["/images/og-image.png"],
+  },
+};
 
 const resumeDownloadUrl =
   "https://docs.google.com/document/d/1a9UCk6vRVvqXSq5vu7NFlonIkJSpCcX1dwlFVhdbV5U/export?format=pdf";

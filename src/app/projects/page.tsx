@@ -1,9 +1,36 @@
+import type { Metadata } from "next";
 import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { ProjectCard } from "@/components/sections/project-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { professionalLinks } from "@/data/profile";
 import { projectsPageProjects } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Selected projects by Alex Bertrand.",
+  alternates: {
+    canonical: "/projects/",
+  },
+  openGraph: {
+    title: "Projects | Alex Bertrand",
+    description: "Selected projects by Alex Bertrand.",
+    url: "/projects/",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Alex Bertrand, Full-Stack Software Engineer",
+      },
+    ],
+  },
+  twitter: {
+    title: "Projects | Alex Bertrand",
+    description: "Selected projects by Alex Bertrand.",
+    images: ["/images/og-image.png"],
+  },
+};
 
 export default function ProjectsPage() {
   const githubProfile = professionalLinks.find(

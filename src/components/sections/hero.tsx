@@ -43,7 +43,7 @@ export function Hero() {
           height={600}
           preload
           sizes="(max-width: 767px) 80vw, 36vw"
-          src="/images/headshot_2026.jpg"
+          src="/images/headshot_2026.webp"
           width={480}
         />
       </figure>
